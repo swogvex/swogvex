@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" role="img" aria-label="stay hungry, stay foolish. またね (see you)"><title>stay hungry, stay foolish. またね (see you)</title><style>
+.f{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.fade{opacity:0;animation:fade 1s ease forwards}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s cubic-bezier(.6,0,.2,1) forwards}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.8s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:560px){.m1{font-size:22px}.m2{font-size:26px}.m3{font-size:22px}.m4{font-size:24px}.m5{font-size:54px}}
+@media (prefers-reduced-motion:reduce){.f,.fade{animation:none;opacity:1}.draw{animation:none;stroke-dashoffset:0}.tw{animation:none;opacity:.8}}
+</style><line class="draw" x1="402" y1="20" x2="120" y2="20" stroke="#d1d9e0" stroke-width="1" style="--len:282;animation-delay:.1s"/><line class="draw" x1="438" y1="20" x2="720" y2="20" stroke="#d1d9e0" stroke-width="1" style="--len:282;animation-delay:.1s"/><path class="tw" d="M420,13 Q420,20 427,20 Q420,20 420,27 Q420,20 413,20 Q420,20 420,13Z" fill="#9c4c24" style="animation-delay:0.30s"/><text class="f m4" style="animation-delay:0.50s" x="420" y="62" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-style="italic" fill="#59636e">stay hungry, stay foolish.</text><text class="f m1" style="animation-delay:0.70s" x="420" y="88" text-anchor="middle" font-family="'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif" font-size="12" fill="#818b98" letter-spacing="3">またね</text></svg>
