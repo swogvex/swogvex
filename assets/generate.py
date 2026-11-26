@@ -106,48 +106,75 @@ def title(c, text, delay):
     return svg(w, h, b, text)
 
 
-# ---------- project cards ----------
-PROJECTS = [  # slug, name, dot colour, lines, stack, link label
-    ("toriiway", "ToriiWay", "#ec4899", ["Free Japanese-learning site: kana, kanji,", "a typing game and JLPT practice."], "astro · typescript · drizzle", "toriiway.xyz"),
-    ("suvaro", "Suvaro", "#22c55e", ["A calm, simple web app to track", "personal expenses by hand."], "astro · svelte · turso · better auth", "suvaro.xyz"),
-    ("cupid", "cupid player", "#8b5cf6", ["A tiny pixel-art music player for Windows", "with offline playback and synced lyrics."], "rust · tauri · typescript", "desktop app"),
-    ("binku", "Binku", "#f97316", ["A K-pop photocard binder", "for iOS and Android."], "expo · react native · supabase", "mobile app"),
-    ("cache", "Cache", "#06b6d4", ["An art gallery with image embeddings", "and an explorable canvas map."], "astro · react · cloudflare r2", "web app"),
-    ("devfolio", "Devfolio", None, ["My portfolio: interactive, creative", "and built with care."], "astro · typescript · three.js", "swogvex.dev"),
+# ---------- projects terminal ----------
+PROJECTS = [  # slug, name, kind, one-line description, link label
+    ("toriiway", "ToriiWay", "web", "learn japanese: kana, kanji, typing & jlpt", "toriiway.xyz"),
+    ("suvaro", "Suvaro", "web", "a calm way to track your expenses by hand", "suvaro.xyz"),
+    ("cupid", "cupid player", "desktop", "pixel-art music player with offline playback", "cupid player"),
+    ("binku", "Binku", "mobile", "a k-pop photocard binder for your phone", "binku"),
+    ("cache", "Cache", "web", "an art gallery on an explorable canvas", "cache"),
+    ("devfolio", "Devfolio", "web", "my interactive portfolio, built with care", "swogvex.dev"),
 ]
+# soft, desaturated project colours per theme (same order as PROJECTS)
+SOFT = {
+    "dark": ["#f2a7c3", "#93d6a9", "#b9a8f0", "#f3bd8f", "#92cfdc", "#e4a178"],
+    "light": ["#b9577f", "#3d8a5c", "#7562b8", "#b56a2e", "#2e8396", "#9c4c24"],
+}
 
 
-def card(c, i, name, dot, lines, stack, tag):
-    w, h = 400, 132
-    dot = dot or c["accent"]
-    body = "".join(
-        f'<text x="24" y="{70 + j*19}" font-family="{SANS}" font-size="13" fill="{c["muted"]}">{esc(t)}</text>' for j, t in enumerate(lines)
+def typed(x, y, text, size, color, begin, cid, cps=18):
+    """Typewriter: a clip rect grows one monospace character at a time (SMIL works inside <img>)."""
+    cw = size * 0.6
+    vals = ";".join(f"{k*cw:.1f}" for k in range(len(text) + 1))
+    return (
+        f'<clipPath id="{cid}"><rect x="{x}" y="{y-size}" width="0" height="{size*1.5}">'
+        f'<animate attributeName="width" values="{vals}" dur="{len(text)/cps:.2f}s" begin="{begin:.2f}s" fill="freeze" calcMode="discrete"/></rect></clipPath>'
+        f'<text clip-path="url(#{cid})" x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" fill="{color}">{esc(text)}</text>'
     )
-    t0 = 0.25 + i * 0.08
-    # GitHub serves README SVGs as <img>, which never receives :hover, so the colour arrives on entrance instead.
+
+
+def projects_terminal(c, theme):
+    w, top, step = 840, 124, 30
+    h = top + len(PROJECTS) * step + 36
+    soft = SOFT[theme]
+    cmd = "ls -l ~/projects"
+    rows_at = 0.35 + len(cmd) / 18 + 0.15  # rows appear once the command is typed
+    t = lambda x, y, s, size, fill, fam=MONO, extra="": f'<text x="{x}" y="{y}" font-family="{fam}" font-size="{size}" fill="{fill}" {extra}>{s}</text>'
+    frame = (
+        f'<g class="fade"{d(0)}><rect x="20.5" y="10.5" width="799" height="{h-21}" rx="8" fill="{c["surface"]}" stroke="{c["border"]}"/>'
+        + "".join(f'<circle cx="{44+k*20}" cy="34" r="6" fill="{soft[n]}"/>' for k, n in enumerate([0, 3, 1]))
+        + t(420, 39, "swogvex@github: ~/projects", 12, c["faint"], extra='text-anchor="middle" class="desk"')
+        + f'<line x1="21" y1="56.5" x2="819" y2="56.5" stroke="{c["border"]}"/></g>'
+    )
+    # desktop: permissions, kind, name, description
+    desk = '<g class="desk">' + t(48, 90, "$", 14, c["accent"]) + typed(66, 90, cmd, 14, c["fg"], 0.35, "cmdd")
+    # phones: bigger type, only name and description (the media query below swaps the two groups)
+    mob = '<g class="mob">' + t(48, 92, "$", 22, c["accent"]) + typed(76, 92, cmd, 22, c["fg"], 0.35, "cmdm")
+    for i, (slug, name, kind, short, _) in enumerate(PROJECTS):
+        y, dl = top + i * step, d(rows_at + i * 0.1)
+        desk += (
+            f'<g class="f"{dl}>' + t(48, y, "drwxr-xr-x", 13, c["faint"]) + t(150, y, kind, 13, c["muted"])
+            + t(236, y, esc(slug) + "/", 13, soft[i], extra='font-weight="700"') + t(356, y, esc(short), 13, c["muted"], SANS) + "</g>"
+        )
+        mob += (
+            f'<g class="f"{dl}>' + t(48, y + 4, esc(slug) + "/", 21, soft[i], extra='font-weight="700"')
+            + t(238, y + 4, esc(short), 20, c["muted"], SANS) + "</g>"
+        )
+    end = rows_at + len(PROJECTS) * 0.1 + 0.2
+
+    def prompt(size, x, cls):
+        return (
+            f'<g class="fade {cls}"{d(end)}>' + t(48, h - 30, "$", size, c["accent"])
+            + f'<rect class="blink" x="{x}" y="{h-30-size+2}" width="{size*.55:.0f}" height="{size+2}" fill="{c["accent"]}"/></g>'
+        )
+
+    b = frame + desk + "</g>" + mob + "</g>" + prompt(14, 66, "desk") + prompt(22, 76, "mob")
     css = (
-        f"@keyframes glow{{0%{{stroke:{dot};stroke-opacity:1}}100%{{stroke:{c['border']};stroke-opacity:1}}}}"
-        f".glow{{animation:glow 1.8s ease {t0+.3:.2f}s both}}"
-        f".sheen{{transform:translateX(-160px);animation:sheen 1.4s cubic-bezier(.4,0,.2,1) {t0+.35:.2f}s forwards}}"
-        "@keyframes sheen{to{transform:translateX(560px)}}"
-        "@media (prefers-reduced-motion:reduce){.glow{animation:none}.sheen{display:none}}"
+        ".mob{display:none}@media (max-width:560px){.desk{display:none}.mob{display:inline}}"
+        f".blink{{animation:blink 1.1s steps(1) {end+.3:.2f}s infinite}}@keyframes blink{{50%{{opacity:0}}}}"
+        "@media (prefers-reduced-motion:reduce){.blink{animation:none}}"
     )
-    b = (
-        f'<defs><linearGradient id="tint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{dot}" stop-opacity=".16"/><stop offset=".6" stop-color="{dot}" stop-opacity="0"/></linearGradient>'
-        f'<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="{dot}" stop-opacity="0"/><stop offset=".5" stop-color="{dot}" stop-opacity=".14"/><stop offset="1" stop-color="{dot}" stop-opacity="0"/></linearGradient>'
-        f'<clipPath id="box"><rect width="{w}" height="{h}" rx="8"/></clipPath></defs>'
-        f'<g class="f"{d(t0)}><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="8" fill="{c["surface"]}"/>'
-        f'<rect class="fade" style="animation-delay:{t0+.3:.2f}s" width="{w}" height="{h}" rx="8" fill="url(#tint)"/>'
-        f'<g clip-path="url(#box)"><rect class="sheen" x="0" y="-20" width="120" height="{h+40}" fill="url(#shine)" transform="skewX(-20)"/>'
-        f'<line class="draw" x1="0" y1="1" x2="{w}" y2="1" stroke="{dot}" stroke-width="2" style="--len:{w};animation-delay:{t0+.3:.2f}s"/></g>'
-        f'<rect class="glow" x=".5" y=".5" width="{w-1}" height="{h-1}" rx="8" fill="none" stroke="{c["border"]}"/>'
-        f'<circle cx="30" cy="36" r="6" fill="{dot}"/><circle cx="30" cy="36" r="11" fill="{dot}" opacity=".18"/>'
-        f'<text x="50" y="42" font-family="{SANS}" font-size="17" font-weight="600" fill="{c["fg"]}">{esc(name)}</text>'
-        f'<text x="{w-24}" y="41" text-anchor="end" font-family="{MONO}" font-size="11" fill="{c["faint"]}">{esc(tag)} ↗</text>'
-        f"{body}"
-        f'<text x="24" y="{h-14}" font-family="{MONO}" font-size="11" fill="{c["accent"]}">{esc(stack)}</text></g>'
-    )
-    return svg(w, h + 10, b, f"{name}: {' '.join(lines)} ({stack})", css)  # +10: gap between card rows
+    return svg(w, h, b, "ls ~/projects: " + "; ".join(f"{p[1]}, {p[2]} app: {p[3]}" for p in PROJECTS), css)
 
 
 # ---------- footer ----------
@@ -182,9 +209,6 @@ SNAKE = "https://raw.githubusercontent.com/swogvex/swogvex/output"
 ICONS = "https://skillicons.dev/icons?i=" + "%2C".join("ts js py react nextjs astro svelte nodejs tailwind rust tauri supabase cloudflare vercel git linux".split()) + "&perline=8"
 
 
-CARD_W = ' width="400"'  # fixed width: two per row on desktop, wraps to one per row on phones
-
-
 def pic(dark, light, alt, attrs=""):
     """<picture> that follows the visitor's GitHub theme."""
     return (
@@ -209,10 +233,9 @@ def readme():
     socials = "\n".join(
         f'  <a href="{LINKS[s]}">{asset(f"social-{s}.svg", f"{s}: {label}", "")}</a>' for s, label, *_ in SOCIALS
     )
-    cards = "\n".join(
-        f'  <a href="{LINKS[s]}">{asset(f"card-{s}.svg", name, CARD_W)}</a>'
-        for s, name, *_ in PROJECTS
-    )
+    # the terminal is one image, so each project gets its own link underneath
+    links = " &nbsp;·&nbsp; ".join(f'<a href="{LINKS[s]}"><code>{label} ↗</code></a>' for s, _, _, _, label in PROJECTS)
+    projects_alt = "ls ~/projects: " + "; ".join(f"{p[1]}: {p[3]}" for p in PROJECTS)
     stats = "\n".join(
         "  " + pic(stats_url(k, "dark"), stats_url(k, "light"), alt, f' height="{h}"')
         # same 1.11x scale for both cards (intrinsic heights 115 and 135) so their text matches
@@ -230,9 +253,9 @@ def readme():
 
 {asset("title-projects.svg", "projects")}
 
-<p>
-{cards}
-</p>
+{asset("projects.svg", projects_alt)}
+
+<sub>{links}</sub>
 
 {asset("title-stack.svg", "stack")}
 
@@ -268,8 +291,7 @@ def main():
             files[f"title-{t}.svg"] = title(c, t, dl)
         for i, (slug, label, path, col) in enumerate(SOCIALS):
             files[f"social-{slug}.svg"] = social(c, i, label, path, col)
-        for i, (slug, name, dot, lines, st, tag) in enumerate(PROJECTS):
-            files[f"card-{slug}.svg"] = card(c, i, name, dot, lines, st, tag)
+        files["projects.svg"] = projects_terminal(c, theme)
         for name, content in files.items():
             (out / name).write_text(content, encoding="utf-8")
     (OUT.parent / "README.md").write_text(readme(), encoding="utf-8")

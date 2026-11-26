@@ -13,14 +13,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/title-projects.svg"><img src="assets/light/title-projects.svg" alt="projects" width="100%"></picture>
 
-<p>
-  <a href="https://toriiway.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-toriiway.svg"><img src="assets/light/card-toriiway.svg" alt="ToriiWay" width="400"></picture></a>
-  <a href="https://suvaro.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-suvaro.svg"><img src="assets/light/card-suvaro.svg" alt="Suvaro" width="400"></picture></a>
-  <a href="https://github.com/swogvex/cupid-player"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-cupid.svg"><img src="assets/light/card-cupid.svg" alt="cupid player" width="400"></picture></a>
-  <a href="https://github.com/swogvex/binku"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-binku.svg"><img src="assets/light/card-binku.svg" alt="Binku" width="400"></picture></a>
-  <a href="https://cache-ochre.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-cache.svg"><img src="assets/light/card-cache.svg" alt="Cache" width="400"></picture></a>
-  <a href="https://swogvex.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card-devfolio.svg"><img src="assets/light/card-devfolio.svg" alt="Devfolio" width="400"></picture></a>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg"><img src="assets/light/projects.svg" alt="ls ~/projects: ToriiWay: learn japanese: kana, kanji, typing &amp; jlpt; Suvaro: a calm way to track your expenses by hand; cupid player: pixel-art music player with offline playback; Binku: a k-pop photocard binder for your phone; Cache: an art gallery on an explorable canvas; Devfolio: my interactive portfolio, built with care" width="100%"></picture>
+
+<sub><a href="https://toriiway.xyz"><code>toriiway.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://suvaro.xyz"><code>suvaro.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/cupid-player"><code>cupid player ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/binku"><code>binku ↗</code></a> &nbsp;·&nbsp; <a href="https://cache-ochre.vercel.app"><code>cache ↗</code></a> &nbsp;·&nbsp; <a href="https://swogvex.dev"><code>swogvex.dev ↗</code></a></sub>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/title-stack.svg"><img src="assets/light/title-stack.svg" alt="stack" width="100%"></picture>
 
