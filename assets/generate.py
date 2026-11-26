@@ -201,7 +201,7 @@ def stats_url(kind, theme):
     a, t = (THEMES[theme]["accent"][1:], THEMES[theme]["fg"][1:])
     q = f"username=swogvex&hide_border=true&hide_title=true&bg_color=00000000&title_color={a}&icon_color={a}&text_color={t}"
     if kind == "stats":
-        return f"{STATS}?{q}&show_icons=true&hide_rank=true&hide=contribs"
+        return f"{STATS}?{q}&show_icons=true&hide_rank=true&hide=stars%2Cissues%2Ccontribs&show=prs_merged"  # %2C: commas would split srcset
     return f"{STATS}/top-langs/?{q}&layout=compact&langs_count=6"
 
 
@@ -214,8 +214,9 @@ def readme():
         for s, name, *_ in PROJECTS
     )
     stats = "\n".join(
-        "  " + pic(stats_url(k, "dark"), stats_url(k, "light"), alt, ' height="150"')
-        for k, alt in [("stats", "GitHub stats"), ("langs", "Most used languages")]
+        "  " + pic(stats_url(k, "dark"), stats_url(k, "light"), alt, f' height="{h}"')
+        # same 1.11x scale for both cards (intrinsic heights 115 and 135) so their text matches
+        for k, alt, h in [("stats", "GitHub stats", 128), ("langs", "Most used languages", 150)]
     )
     return f"""<div align="center">
 
