@@ -5,10 +5,6 @@
 <sub><a href="https://toriiway.xyz"><code>toriiway.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/orquel"><code>gh/orquel ↗</code></a> &nbsp;·&nbsp; <a href="https://suvaro.xyz"><code>suvaro.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/cupid-player"><code>gh/cupid-player ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/binku"><code>gh/binku ↗</code></a> &nbsp;·&nbsp; <a href="https://cache-ochre.vercel.app"><code>cache-ochre.vercel.app ↗</code></a></sub>
 
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Cpy%2Creact%2Cnextjs%2Castro%2Csvelte%2Cnodejs%2Ctailwind%2Crust%2Ctauri%2Csupabase%2Ccloudflare%2Cvercel%2Cgit%2Clinux&perline=8&theme=dark"><img src="https://skillicons.dev/icons?i=ts%2Cjs%2Cpy%2Creact%2Cnextjs%2Castro%2Csvelte%2Cnodejs%2Ctailwind%2Crust%2Ctauri%2Csupabase%2Ccloudflare%2Cvercel%2Cgit%2Clinux&perline=8&theme=light" alt="TypeScript, JavaScript, Python, React, Next.js, Astro, Svelte, Node.js, Tailwind, Rust, Tauri, Supabase, Cloudflare, Vercel, Git, Linux"></picture>
-</p>
-
-<p>
   <a href="https://swogvex.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social-portfolio.svg"><img src="assets/light/social-portfolio.svg" alt="portfolio: swogvex.dev"></picture></a>
   <a href="https://x.com/swogvex"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social-x.svg"><img src="assets/light/social-x.svg" alt="x: @swogvex"></picture></a>
   <a href="https://discord.com/users/472829324555190272"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social-discord.svg"><img src="assets/light/social-discord.svg" alt="discord: swogvex"></picture></a>

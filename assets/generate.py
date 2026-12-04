@@ -1,7 +1,7 @@
 """Generates the animated SVG components for the swogvex profile README.
 
 Usage (from the repo root): python assets/generate.py .
-Writes assets/{dark,light}/*.svg and README.md. Edit PROJECTS / SOCIALS / LINKS / STACK here, never the outputs.
+Writes assets/{dark,light}/*.svg and README.md. Edit PROJECTS / SOCIALS / LINKS here, never the outputs.
 """
 import sys
 from pathlib import Path
@@ -72,11 +72,6 @@ PROJECTS = [  # key in the code, link label, one-line comment, url
     ("cupid_player", "gh/cupid-player", "pixel-art music player, offline playback", "https://github.com/swogvex/cupid-player"),
     ("binku", "gh/binku", "a k-pop photocard binder for your phone", "https://github.com/swogvex/binku"),
     ("cache", "cache-ochre.vercel.app", "an art gallery on an explorable canvas", "https://cache-ochre.vercel.app"),
-]
-STACK = [  # name, skillicons.dev id
-    ("TypeScript", "ts"), ("JavaScript", "js"), ("Python", "py"), ("React", "react"), ("Next.js", "nextjs"), ("Astro", "astro"),
-    ("Svelte", "svelte"), ("Node.js", "nodejs"), ("Tailwind", "tailwind"), ("Rust", "rust"), ("Tauri", "tauri"), ("Supabase", "supabase"),
-    ("Cloudflare", "cloudflare"), ("Vercel", "vercel"), ("Git", "git"), ("Linux", "linux"),
 ]
 # GitHub's own syntax colours, so the editor looks native on either theme
 SYNTAX = {
@@ -174,12 +169,6 @@ def asset(name, alt, attrs=' width="100%"'):
     return pic(f"assets/dark/{name}", f"assets/light/{name}", alt, attrs)
 
 
-def stack_icons():
-    # commas are %2C: a raw comma would split the URL inside <source srcset>
-    url = "https://skillicons.dev/icons?i=" + "%2C".join(i for _, i in STACK) + "&perline=8&theme="
-    return pic(url + "dark", url + "light", ", ".join(n for n, _ in STACK))
-
-
 def readme():
     socials = "\n".join(f'  <a href="{LINKS[s]}">{asset(f"social-{s}.svg", f"{s}: {label}", "")}</a>' for s, label, _ in SOCIALS)
     # the editor is one image, so each project gets its own link underneath
@@ -190,10 +179,6 @@ def readme():
 {asset("editor.svg", alt)}
 
 <sub>{links}</sub>
-
-<p>
-  {stack_icons()}
-</p>
 
 <p>
 {socials}
