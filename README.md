@@ -5,23 +5,7 @@
 <sub><a href="https://toriiway.xyz"><code>toriiway.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/orquel"><code>gh/orquel ↗</code></a> &nbsp;·&nbsp; <a href="https://suvaro.xyz"><code>suvaro.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/cupid-player"><code>gh/cupid-player ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/binku"><code>gh/binku ↗</code></a> &nbsp;·&nbsp; <a href="https://cache-ochre.vercel.app"><code>cache-ochre.vercel.app ↗</code></a></sub>
 
 <p>
-  <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=555" alt="TypeScript">
-  <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white&labelColor=555" alt="JavaScript">
-  <img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=555" alt="Python">
-  <img src="https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=555" alt="React">
-  <img src="https://img.shields.io/badge/-Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=555" alt="Next.js">
-  <img src="https://img.shields.io/badge/-Astro-BC52EE?style=flat-square&logo=astro&logoColor=white&labelColor=555" alt="Astro">
-  <img src="https://img.shields.io/badge/-Svelte-FF3E00?style=flat-square&logo=svelte&logoColor=white&labelColor=555" alt="Svelte">
-  <img src="https://img.shields.io/badge/-Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=555" alt="Node.js">
-  <br>
-  <img src="https://img.shields.io/badge/-Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=555" alt="Tailwind">
-  <img src="https://img.shields.io/badge/-Rust-000000?style=flat-square&logo=rust&logoColor=white&labelColor=555" alt="Rust">
-  <img src="https://img.shields.io/badge/-Tauri-24C8D8?style=flat-square&logo=tauri&logoColor=white&labelColor=555" alt="Tauri">
-  <img src="https://img.shields.io/badge/-Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white&labelColor=555" alt="Supabase">
-  <img src="https://img.shields.io/badge/-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white&labelColor=555" alt="Cloudflare">
-  <img src="https://img.shields.io/badge/-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=555" alt="Vercel">
-  <img src="https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white&labelColor=555" alt="Git">
-  <img src="https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=white&labelColor=555" alt="Linux">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Cpy%2Creact%2Cnextjs%2Castro%2Csvelte%2Cnodejs%2Ctailwind%2Crust%2Ctauri%2Csupabase%2Ccloudflare%2Cvercel%2Cgit%2Clinux&perline=8&theme=dark"><img src="https://skillicons.dev/icons?i=ts%2Cjs%2Cpy%2Creact%2Cnextjs%2Castro%2Csvelte%2Cnodejs%2Ctailwind%2Crust%2Ctauri%2Csupabase%2Ccloudflare%2Cvercel%2Cgit%2Clinux&perline=8&theme=light" alt="TypeScript, JavaScript, Python, React, Next.js, Astro, Svelte, Node.js, Tailwind, Rust, Tauri, Supabase, Cloudflare, Vercel, Git, Linux"></picture>
 </p>
 
 <p>

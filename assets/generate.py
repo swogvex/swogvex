@@ -5,7 +5,6 @@ Writes assets/{dark,light}/*.svg and README.md. Edit PROJECTS / SOCIALS / LINKS 
 """
 import sys
 from pathlib import Path
-from urllib.parse import quote
 from xml.sax.saxutils import escape as esc
 
 OUT = Path(sys.argv[1]) / "assets"
@@ -74,12 +73,10 @@ PROJECTS = [  # key in the code, link label, one-line comment, url
     ("binku", "gh/binku", "a k-pop photocard binder for your phone", "https://github.com/swogvex/binku"),
     ("cache", "cache-ochre.vercel.app", "an art gallery on an explorable canvas", "https://cache-ochre.vercel.app"),
 ]
-STACK = [  # name, simple-icons slug, brand colour
-    ("TypeScript", "typescript", "3178C6"), ("JavaScript", "javascript", "F7DF1E"), ("Python", "python", "3776AB"),
-    ("React", "react", "61DAFB"), ("Next.js", "nextdotjs", "000000"), ("Astro", "astro", "BC52EE"),
-    ("Svelte", "svelte", "FF3E00"), ("Node.js", "nodedotjs", "5FA04E"), ("Tailwind", "tailwindcss", "06B6D4"),
-    ("Rust", "rust", "000000"), ("Tauri", "tauri", "24C8D8"), ("Supabase", "supabase", "3FCF8E"),
-    ("Cloudflare", "cloudflare", "F38020"), ("Vercel", "vercel", "000000"), ("Git", "git", "F05032"), ("Linux", "linux", "FCC624"),
+STACK = [  # name, skillicons.dev id
+    ("TypeScript", "ts"), ("JavaScript", "js"), ("Python", "py"), ("React", "react"), ("Next.js", "nextjs"), ("Astro", "astro"),
+    ("Svelte", "svelte"), ("Node.js", "nodejs"), ("Tailwind", "tailwind"), ("Rust", "rust"), ("Tauri", "tauri"), ("Supabase", "supabase"),
+    ("Cloudflare", "cloudflare"), ("Vercel", "vercel"), ("Git", "git"), ("Linux", "linux"),
 ]
 # GitHub's own syntax colours, so the editor looks native on either theme
 SYNTAX = {
@@ -177,16 +174,16 @@ def asset(name, alt, attrs=' width="100%"'):
     return pic(f"assets/dark/{name}", f"assets/light/{name}", alt, attrs)
 
 
-def badge(name, slug, color):
-    return f'<img src="https://img.shields.io/badge/-{quote(name)}-{color}?style=flat-square&logo={slug}&logoColor=white&labelColor=555" alt="{name}">'
+def stack_icons():
+    # commas are %2C: a raw comma would split the URL inside <source srcset>
+    url = "https://skillicons.dev/icons?i=" + "%2C".join(i for _, i in STACK) + "&perline=8&theme="
+    return pic(url + "dark", url + "light", ", ".join(n for n, _ in STACK))
 
 
 def readme():
     socials = "\n".join(f'  <a href="{LINKS[s]}">{asset(f"social-{s}.svg", f"{s}: {label}", "")}</a>' for s, label, _ in SOCIALS)
     # the editor is one image, so each project gets its own link underneath
     links = " &nbsp;·&nbsp; ".join(f'<a href="{url}"><code>{label} ↗</code></a>' for _, label, _, url in PROJECTS)
-    half = len(STACK) // 2  # two even rows instead of a 13 + 3 wrap
-    badges = "\n  <br>\n".join("\n".join("  " + badge(*s) for s in row) for row in (STACK[:half], STACK[half:]))
     alt = f"swogvex.ts: hey, i'm swogvex, {ROLE.replace('&amp;', '&')}. " + "; ".join(f"{k}: {cm}" for k, _, cm, _ in PROJECTS)
     return f"""<div align="center">
 
@@ -195,7 +192,7 @@ def readme():
 <sub>{links}</sub>
 
 <p>
-{badges}
+  {stack_icons()}
 </p>
 
 <p>
