@@ -1,6 +1,28 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/header.svg"><img src="assets/light/header.svg" alt="hey, i'm swogvex. full stack developer and IT systems &amp; networks technician" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/editor.svg"><img src="assets/light/editor.svg" alt="swogvex.ts: hey, i'm swogvex, full stack developer  ·  it systems &amp; networks technician. toriiway: learn japanese: kana, kanji, typing &amp; jlpt; orquel: local-first AI workspace, models side by side; suvaro: a calm way to track your expenses by hand; cupid_player: pixel-art music player, offline playback; binku: a k-pop photocard binder for your phone; cache: an art gallery on an explorable canvas" width="100%"></picture>
+
+<sub><a href="https://toriiway.xyz"><code>toriiway.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/orquel"><code>gh/orquel ↗</code></a> &nbsp;·&nbsp; <a href="https://suvaro.xyz"><code>suvaro.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/cupid-player"><code>gh/cupid-player ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/binku"><code>gh/binku ↗</code></a> &nbsp;·&nbsp; <a href="https://cache-ochre.vercel.app"><code>cache-ochre.vercel.app ↗</code></a></sub>
+
+<p>
+  <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=555" alt="TypeScript">
+  <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white&labelColor=555" alt="JavaScript">
+  <img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=555" alt="Python">
+  <img src="https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=555" alt="React">
+  <img src="https://img.shields.io/badge/-Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=555" alt="Next.js">
+  <img src="https://img.shields.io/badge/-Astro-BC52EE?style=flat-square&logo=astro&logoColor=white&labelColor=555" alt="Astro">
+  <img src="https://img.shields.io/badge/-Svelte-FF3E00?style=flat-square&logo=svelte&logoColor=white&labelColor=555" alt="Svelte">
+  <img src="https://img.shields.io/badge/-Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=555" alt="Node.js">
+  <br>
+  <img src="https://img.shields.io/badge/-Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=555" alt="Tailwind">
+  <img src="https://img.shields.io/badge/-Rust-000000?style=flat-square&logo=rust&logoColor=white&labelColor=555" alt="Rust">
+  <img src="https://img.shields.io/badge/-Tauri-24C8D8?style=flat-square&logo=tauri&logoColor=white&labelColor=555" alt="Tauri">
+  <img src="https://img.shields.io/badge/-Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white&labelColor=555" alt="Supabase">
+  <img src="https://img.shields.io/badge/-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white&labelColor=555" alt="Cloudflare">
+  <img src="https://img.shields.io/badge/-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=555" alt="Vercel">
+  <img src="https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white&labelColor=555" alt="Git">
+  <img src="https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=white&labelColor=555" alt="Linux">
+</p>
 
 <p>
   <a href="https://swogvex.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social-portfolio.svg"><img src="assets/light/social-portfolio.svg" alt="portfolio: swogvex.dev"></picture></a>
@@ -8,33 +30,6 @@
   <a href="https://discord.com/users/472829324555190272"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social-discord.svg"><img src="assets/light/social-discord.svg" alt="discord: swogvex"></picture></a>
   <a href="https://open.spotify.com/user/9o270oz74n16000wi5fj7dvux"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/social-spotify.svg"><img src="assets/light/social-spotify.svg" alt="spotify: on repeat"></picture></a>
 </p>
-
-<br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/title-projects.svg"><img src="assets/light/title-projects.svg" alt="projects" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg"><img src="assets/light/projects.svg" alt="ls ~/projects: ToriiWay: learn japanese: kana, kanji, typing &amp; jlpt; Suvaro: a calm way to track your expenses by hand; cupid player: pixel-art music player with offline playback; Binku: a k-pop photocard binder for your phone; Cache: an art gallery on an explorable canvas; Devfolio: my interactive portfolio, built with care" width="100%"></picture>
-
-<sub><a href="https://toriiway.xyz"><code>toriiway.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://suvaro.xyz"><code>suvaro.xyz ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/cupid-player"><code>cupid player ↗</code></a> &nbsp;·&nbsp; <a href="https://github.com/swogvex/binku"><code>binku ↗</code></a> &nbsp;·&nbsp; <a href="https://cache-ochre.vercel.app"><code>cache ↗</code></a> &nbsp;·&nbsp; <a href="https://swogvex.dev"><code>swogvex.dev ↗</code></a></sub>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/title-stack.svg"><img src="assets/light/title-stack.svg" alt="stack" width="100%"></picture>
-
-<p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Cpy%2Creact%2Cnextjs%2Castro%2Csvelte%2Cnodejs%2Ctailwind%2Crust%2Ctauri%2Csupabase%2Ccloudflare%2Cvercel%2Cgit%2Clinux&perline=8&theme=dark"><img src="https://skillicons.dev/icons?i=ts%2Cjs%2Cpy%2Creact%2Cnextjs%2Castro%2Csvelte%2Cnodejs%2Ctailwind%2Crust%2Ctauri%2Csupabase%2Ccloudflare%2Cvercel%2Cgit%2Clinux&perline=8&theme=light" alt="TypeScript, JavaScript, Python, React, Next.js, Astro, Svelte, Node.js, Tailwind, Rust, Tauri, Supabase, Cloudflare, Vercel, Git, Linux"></picture>
-</p>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/title-stats.svg"><img src="assets/light/title-stats.svg" alt="stats" width="100%"></picture>
-
-<p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=swogvex&hide_border=true&hide_title=true&bg_color=00000000&title_color=e4a178&icon_color=e4a178&text_color=e6edf3&show_icons=true&hide_rank=true&hide=stars%2Cissues%2Ccontribs&show=prs_merged"><img src="https://github-stats-extended.vercel.app/api?username=swogvex&hide_border=true&hide_title=true&bg_color=00000000&title_color=9c4c24&icon_color=9c4c24&text_color=1f2328&show_icons=true&hide_rank=true&hide=stars%2Cissues%2Ccontribs&show=prs_merged" alt="GitHub stats" height="128"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=swogvex&hide_border=true&hide_title=true&bg_color=00000000&title_color=e4a178&icon_color=e4a178&text_color=e6edf3&layout=compact&langs_count=6"><img src="https://github-stats-extended.vercel.app/api/top-langs/?username=swogvex&hide_border=true&hide_title=true&bg_color=00000000&title_color=9c4c24&icon_color=9c4c24&text_color=1f2328&layout=compact&langs_count=6" alt="Most used languages" height="150"></picture>
-</p>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/title-activity.svg"><img src="assets/light/title-activity.svg" alt="activity" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/swogvex/swogvex/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/swogvex/swogvex/output/snake-light.svg" alt="contribution snake" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"><img src="assets/light/footer.svg" alt="stay hungry, stay foolish. see you" width="100%"></picture>
 
 <img src="https://komarev.com/ghpvc/?username=swogvex&style=flat-square&color=9c4c24&label=views" alt="profile views">
 
