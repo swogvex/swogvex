@@ -70,8 +70,8 @@ PROJECTS = [  # key in the code, link label, one-line comment, url
     ("orquel", "gh/orquel", "local-first AI workspace, models side by side", "https://github.com/swogvex/orquel"),
     ("suvaro", "suvaro.xyz", "a calm way to track your expenses by hand", "https://suvaro.xyz"),
     ("cupid_player", "gh/cupid-player", "pixel-art music player, offline playback", "https://github.com/swogvex/cupid-player"),
-    ("binku", "gh/binku", "a k-pop photocard binder for your phone", "https://github.com/swogvex/binku"),
-    ("cache", "cache-ochre.vercel.app", "an art gallery on an explorable canvas", "https://cache-ochre.vercel.app"),
+    ("mhgu_zzf", "gh/MHGU-ZZF", "Monster Hunter Frontier in GU; monsters, maps & weapons", "https://github.com/swogvex/MHGU-ZZF"),
+    ("shroomies_hq", "shroomieshq.xyz", "a Tiffany Day fan site; releases, tracker & fan wall", "https://shroomieshq.xyz/"),
 ]
 # GitHub's own syntax colours, so the editor looks native on either theme
 SYNTAX = {
